@@ -39,3 +39,8 @@ class CollectReportTest(unittest.TestCase):
             report = collect_report(root)
             paths = [entry['path'] for entry in report['entries']]
             self.assertEqual(paths, [str(real)])
+
+    def test_empty_root_returns_no_entries(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            report = collect_report(Path(tmp))
+            self.assertEqual(report['entries'], [])
